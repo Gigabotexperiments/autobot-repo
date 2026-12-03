@@ -1,0 +1,78 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <LangVersion>preview</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>AutoBot</RootNamespace>
+    <AssemblyName>AutoBot</AssemblyName>
+    <Version>1.0.0.0</Version>
+    <Company>AutoBot Team</Company>
+    <Product>AutoBot</Product>
+    <Copyright>Copyright © 2025</Copyright>
+    <Deterministic>true</Deterministic>
+    <OutputType>Library</OutputType>
+    <WarningLevel>4</WarningLevel>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <CopyLocalLockfileAssemblies>true</CopyLocalLockfileAssemblies>
+    <Configurations>Debug;Release</Configurations>
+    <Platforms>x64</Platforms>
+    <Name>AutoBot</Name>
+    <Author>AutoBot Team</Author>
+    <Description>Unified FFXIV automation: Gathering, Crafting, Retainers, and Navigation in a single continuous loop. Access via /autobot command.</Description>
+    <Punchline>One plugin to rule them all: Gather, Craft, Deposit, Repeat.</Punchline>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dalamud.NET.Sdk" Version="15.0.0" />
+    <PackageReference Include="ECommons" Version="3.2.1.26" />
+    <PackageReference Include="LuminaSupplemental.Excel" Version="7.0.1" />
+    <PackageReference Include="MessagePack" Version="3.1.12" />
+    <PackageReference Include="RebornMaterial" Version="7.5.8.7" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
+    <PackageReference Include="CSCore" Version="1.2.1.2" NoWarn="NU1701" />
+    <PackageReference Include="CsvHelper" Version="33.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Modules\Gathering\**" />
+    <Compile Remove="Modules\Crafting\**" />
+    <Compile Remove="Modules\Retainer\**" />
+    <Compile Remove="Modules\Navigation\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\*.json" />
+    <None Remove="Resources\*.csv" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\world_locations.json" />
+    <EmbeddedResource Include="Resources\node_offsets.json" />
+    <EmbeddedResource Include="Resources\mob_drop_overrides.json" />
+    <EmbeddedResource Include="Resources\IlvConvertTable.csv" />
+    <EmbeddedResource Include="Resources\fish_records.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Modules\Gathering\" />
+    <Folder Include="Modules\Crafting\" />
+    <Folder Include="Modules\Retainer\" />
+    <Folder Include="Modules\Navigation\" />
+    <Folder Include="UI\Tabs\" />
+    <Folder Include="UI\Components\" />
+    <Folder Include="IPC\" />
+    <Folder Include="Utils\" />
+    <Folder Include="Resources\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="DotNet.ReproducibleBuilds" Version="2.0.5" />
+  </ItemGroup>
+</Project>

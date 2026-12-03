@@ -1,0 +1,51 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="128" cy="128" r="120" fill="#1a1a2e" stroke="#00d4ff" stroke-width="4"/>
+  
+  -- Gear/Cog representing automation -->
+  <g transform="translate(128, 128)">
+    <!-- Outer gear teeth -->
+    <g fill="#00d4ff">
+      <path d="M0,-90 L-8,-70 L8,-70 Z"/>
+      <path d="M0,90 L-8,70 L8,70 Z" transform="rotate(180)"/>
+      <path d="M-90,0 L-70,-8 L-70,8 Z" transform="rotate(90)"/>
+      <path d="M90,0 L70,-8 L70,8 Z" transform="rotate(-90)"/>
+      <path d="M-64,-64 L-50,-50 L-78,-50 Z" transform="rotate(45)"/>
+      <path d="M64,64 L50,50 L78,50 Z" transform="rotate(225)"/>
+      <path d="M-64,64 L-50,50 L-78,50 Z" transform="rotate(135)"/>
+      <path d="M64,-64 L50,-50 L78,-50 Z" transform="rotate(-45)"/>
+    </g>
+    
+    <!-- Gear body -->
+    <circle r="55" fill="#16213e" stroke="#0f3460" stroke-width="3"/>
+    <circle r="35" fill="#0f3460"/>
+    
+    -- Center hole -->
+    <circle r="15" fill="#1a1a2e"/>
+    
+    -- Inner gear details -->
+    <g stroke="#00d4ff" stroke-width="2" fill="none">
+      <circle r="40" stroke-dasharray="10,10"/>
+      <circle r="25" stroke-dasharray="5,5"/>
+    </g>
+    
+    -- Center cross (automation symbol) -->
+    <line x1="0" y1="-10" x2="0" y2="10" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+    
+    -- Small rotating arrows -->
+    <g opacity="0.7">
+      <path d="M30,0 A30,30 0 0,1 -15,26" stroke="#00ffff" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+      <path d="M-30,0 A30,30 0 0,0 15,-26" stroke="#00ffff" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+    </g>
+  </g>
+  
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#00ffff"/>
+    </marker>
+  </defs>
+  
+  -- Text label -->
+  <text x="128" y="215" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#00d4ff" text-anchor="middle">AUTOBOT</text>
+</svg>
