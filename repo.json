@@ -1,158 +1,28 @@
 {
-  "name": "AutoBot Plugin Repository",
-  "description": "Official repository for AutoBot - Unified FFXIV Automation Plugin",
-  "repositoryUrl": "https://github.com/YOUR_USERNAME/AutoBot",
+  "name": "AutoBot Repository",
+  "repositoryUrl": "https://github.com/YOUR_USERNAME/YOUR_REPO",
   "lastUpdated": "2025-01-01T00:00:00Z",
   "plugins": [
     {
       "name": "AutoBot",
-      "description": "Unified FFXIV automation: Gathering, Crafting, Retainers, and Navigation in a single continuous loop. Combines GatherBuddy Reborn, Artisan, AutoRetainer, and vnavmesh into one plugin accessed via /autobot.",
-      "author": "AutoBot Team",
-      "version": "1.0.0.0",
+      "internalName": "AutoBot",
+      "assemblyVersion": "1.0.0.0",
       "testingVersion": "1.0.0.0",
       "isTestingExclusive": false,
       "isHide": false,
       "isTestingOnly": false,
       "punchline": "One plugin to rule them all: Gather, Craft, Deposit, Repeat.",
-      "internalName": "AutoBot",
-      "assemblyVersion": "1.0.0.0",
-      "downloadUrl": "https://github.com/YOUR_USERNAME/AutoBot/releases/download/v1.0.0/AutoBot.dll",
-      "downloadTestingUrl": "https://github.com/YOUR_USERNAME/AutoBot/releases/download/v1.0.0/AutoBot.dll",
-      "iconUrl": "https://raw.githubusercontent.com/YOUR_USERNAME/AutoBot/main/res/autobot.png",
-      "imageUrls": [
-        "https://raw.githubusercontent.com/YOUR_USERNAME/AutoBot/main/res/screenshot_loop.png",
-        "https://raw.githubusercontent.com/YOUR_USERNAME/AutoBot/main/res/screenshot_gathering.png",
-        "https://raw.githubusercontent.com/YOUR_USERNAME/AutoBot/main/res/screenshot_crafting.png",
-        "https://raw.githubusercontent.com/YOUR_USERNAME/AutoBot/main/res/screenshot_retainers.png"
-      ],
-      "tags": [
-        "Automation",
-        "Gathering",
-        "Crafting",
-        "Retainers",
-        "Navigation",
-        "Loop",
-        "Quality of Life"
-      ],
-      "categoryTags": [
-        "Gathering",
-        "Crafting",
-        "Retainers"
-      ],
+      "description": "Unified FFXIV automation: Gathering, Crafting, Retainers, and Navigation in a single continuous loop.",
+      "author": "AutoBot Team",
+      "iconUrl": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/res/autobot.svg",
       "className": "AutoBot.AutoBot",
+      "downloadUrl": "https://github.com/YOUR_USERNAME/YOUR_REPO/raw/main/AutoBot.dll",
+      "downloadTestingUrl": "https://github.com/YOUR_USERNAME/YOUR_REPO/raw/main/AutoBot.dll",
       "applicableVersion": "any",
       "minimumApiVersion": "10.0.0.0",
-      "minimumGameVersion": "7.0.0.0",
-      "loadPriority": 0,
-      "loadRequiredState": 0,
-      "loadSync": false,
-      "canUnloadAsync": true,
-      "dependencies": [
-        {
-          "name": "vnavmesh",
-          "version": "1.0.0.0",
-          "isRequired": false,
-          "isTestingOnly": false
-        },
-        {
-          "name": "Lifestream",
-          "version": "1.0.0.0",
-          "isRequired": false,
-          "isTestingOnly": false
-        }
-      ],
-      "requiredPlugins": [],
-      "optionalPlugins": [
-        "vnavmesh",
-        "Lifestream",
-        "NotificationMaster",
-        "GlamourLog"
-      ],
-      "conflictPlugins": [
-        "GatherBuddy",
-        "GatherBuddyReborn",
-        "Artisan",
-        "AutoRetainer"
-      ],
-      "requiredConfigurations": [],
-      "hasConfigUI": true,
-      "commands": [
-        {
-          "name": "/autobot",
-          "aliases": ["/ab", "/autobotui"],
-          "description": "Opens the AutoBot main window with all modules and loop control"
-        },
-        {
-          "name": "/autobot loop",
-          "aliases": ["/ab loop"],
-          "description": "Start/stop the automation loop",
-          "usage": "/autobot loop [start|stop]"
-        },
-        {
-          "name": "/autobot gather",
-          "aliases": ["/ab gather"],
-          "description": "Toggle gathering module on/off"
-        },
-        {
-          "name": "/autobot craft",
-          "aliases": ["/ab craft"],
-          "description": "Toggle crafting module on/off"
-        },
-        {
-          "name": "/autobot retainer",
-          "aliases": ["/ab retainer"],
-          "description": "Toggle retainer module on/off"
-        },
-        {
-          "name": "/autobot settings",
-          "aliases": ["/ab settings", "/ab config"],
-          "description": "Open settings window directly"
-        },
-        {
-          "name": "/autobot help",
-          "aliases": ["/ab help"],
-          "description": "Show help and documentation"
-        }
-      ],
-      "ipc": {
-        "AutoBot.StartLoop": "bool StartLoop() - Starts the automation loop",
-        "AutoBot.StopLoop": "bool StopLoop() - Stops the automation loop",
-        "AutoBot.PauseLoop": "bool PauseLoop() - Pauses the automation loop",
-        "AutoBot.ResumeLoop": "bool ResumeLoop() - Resumes the automation loop",
-        "AutoBot.IsLoopRunning": "bool IsLoopRunning() - Returns true if loop is active",
-        "AutoBot.IsLoopPaused": "bool IsLoopPaused() - Returns true if loop is paused",
-        "AutoBot.GetCurrentPhase": "string GetCurrentPhase() - Returns current phase name",
-        "AutoBot.GetLoopIteration": "int GetLoopIteration() - Returns current iteration count",
-        "AutoBot.SetGatheringEnabled": "void SetGatheringEnabled(bool enabled) - Toggle gathering",
-        "AutoBot.SetCraftingEnabled": "void SetCraftingEnabled(bool enabled) - Toggle crafting",
-        "AutoBot.SetRetainersEnabled": "void SetRetainersEnabled(bool enabled) - Toggle retainers",
-        "AutoBot.GetGatheringEnabled": "bool GetGatheringEnabled() - Returns gathering state",
-        "AutoBot.GetCraftingEnabled": "bool GetCraftingEnabled() - Returns crafting state",
-        "AutoBot.GetRetainersEnabled": "bool GetRetainersEnabled() - Returns retainer state",
-        "AutoBot.GetItemsGathered": "long GetItemsGathered() - Returns session gather count",
-        "AutoBot.GetItemsCrafted": "long GetItemsCrafted() - Returns session craft count",
-        "AutoBot.GetGilEarned": "long GetGilEarned() - Returns session gil earned",
-        "AutoBot.GetVenturesCompleted": "int GetVenturesCompleted() - Returns ventures completed",
-        "AutoBot.GetConfig": "string GetConfig() - Returns full config as JSON",
-        "AutoBot.SetLoopCondition": "void SetLoopCondition(string key, string value) - Set loop condition",
-        "AutoBot.MoveTo": "bool MoveTo(Vector3 destination, bool fly) - Move to coordinates",
-        "AutoBot.StopMovement": "void StopMovement() - Stop all movement",
-        "AutoBot.IsNavReady": "bool IsNavReady() - Returns true if navmesh ready"
-      },
-      "changelog": {
-        "1.0.0.0": [
-          "Initial release of AutoBot unified automation plugin",
-          "Combines GatherBuddy Reborn, Artisan, AutoRetainer, and vnavmesh functionality",
-          "Unified Loop: Gather → Home → Craft → Deposit → Ventures → Repeat",
-          "7-tab UI: Loop Control, Gathering, Crafting, Retainers, Navigation, Settings, Help & Guide",
-          "Multi-character support via Multi-Mode integration",
-          "State persistence across game restarts and disconnections",
-          "Advanced loop patterns: Timed nodes, Endurance, Diadem, Relic tools",
-          "Full IPC API for external tool integration",
-          "Import configs from GatherBuddy, Artisan, and AutoRetainer",
-          "Comprehensive in-game Help & Guide with troubleshooting"
-        ]
-      }
+      "tags": ["Automation", "Gathering", "Crafting", "Retainers", "Navigation"],
+      "categoryTags": ["Gathering", "Crafting", "Retainers"],
+      "conflictPlugins": ["GatherBuddy", "GatherBuddyReborn", "Artisan", "AutoRetainer"]
     }
   ]
 }
