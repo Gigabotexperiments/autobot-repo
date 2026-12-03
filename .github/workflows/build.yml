@@ -24,11 +24,19 @@ jobs:
           Set-ExecutionPolicy Bypass -Scope Process -Force
           iex ((New-Object Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
         }
-        choco install xivlauncher -y --version=1.3.3.0
+        # Install latest XIV Launcher (package name is 'xivlauncher', no version pin)
+        choco install xivlauncher -y
         $dalamudPath = "$env:APPDATA\xivlauncher\addon\Hooks\dev"
-        $timeout = 120
+        $timeout = 180
         while (-not (Test-Path "$dalamudPath\Dalamud.dll") -and $timeout -gt 0) {
           Start-Sleep 5; $timeout -= 5
+          Write-Host "Waiting for Dalamud... ($timeout sec left)"
+        }
+        if (-not (Test-Path "$dalamudPath\Dalamud.dll")) {
+          Write-Error "Dalamud.dll not found at $dalamudPath after timeout"
+          # List what's there for debugging
+          Get-ChildItem "$env:APPDATA\xivlauncher" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName
+          exit 1
         }
         echo "DALAMUD_HOME=$dalamudPath" >> $env:GITHUB_ENV
     - name: Restore
